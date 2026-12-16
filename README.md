@@ -4,16 +4,13 @@ An object-oriented Python tool meant to help sort csv files tracking costume ren
 ## Features
 * **Costume Class and Enum State Machines**: Tracks `Costume` objects based on rental source, price, actor name, character name, location stored, fitting status, alteration status, and brief description of piece. Uses Enum types for `Status` and `Alteration` to note anything that needs to be altered, tried on, returned, etc.
 * **Collision-Free Tag System**: Assigns a unique tag to each `Costume` in Catalog `add_costume` function based on rental source, actor name, and index (what number piece it is for the actor in the catalog). Maintains sequential actor tags to avoid the same abbreviations for different names to create unique keys.
-
-  Example:
-    Given this information in its specific order:
-      1) 2 `Costume` objects from "Central Costumes" and 1 from "Costume Weekly" for actor Tom
-      2) 1 `Costume` from "Central Costume` and 2 from "Costume Weekly" for actor Tommy
-
-    The output would be:
+  * **Example Set-Up**
+    * Given this information in its specific order:
+      * 2 `Costume` objects from "Central Costume" and 1 from "Costume Weekly" for actor Tom
+      * 1 `Costume` from "Central Costume" and 2 from "Costume Weekly" for actor Tommy
+    * The output would be:
       * Tom's `Costume` from "Costume Weekly" would be tagged *COS-TOM-03* for source: "Costume Weekly", actor: "Tom", index: 3rd Item in his inventory
       * Tommy's `Costume` from "Central Costume" would be tagged *CEN-TOM1-01* for source: "Central Costume", actor: "Tommy", index: 1st item in his inventory
-
 * **Storage and Catalog Classes**: `Storage` noting various locations in the theatre where costumes are being stored, and `Catalog` as a single-source of truth object that stores all items rented as well as all storages to manage storage capacities, tag generation, and item inventory.
 * **Dictionary-Backed Catalog Search**: `Catalog` storing each `Costume` in a dictionary according to its unique tag to create fast searches for particular Costumes based on their attributes.
 * **Capacity Check and Guardrails**: Implementing capacity checks in `move_costume` method with the function `check_capacity` to make sure `Costume` objects are not assigned to locations that already have full capacity, and therefore cannot fit any more items.
@@ -30,7 +27,7 @@ An object-oriented Python tool meant to help sort csv files tracking costume ren
 
 ## Future Plans
 ### Short-Term Improvements
-- [ ] Update tag system to index items based on actors' clothing in entire catalog, instead of just actors' clothing from a specific rental source (unique tagging based on actor only, regardless of rental source).
+- [x] Update tag system to index items based on actors' clothing in entire catalog, instead of just actors' clothing from a specific rental source (unique tagging based on actor only, regardless of rental source).
 - [ ] Implement `Costume` finder in `Catalog` based on its unique tag
 - [ ] Update `Costume` fitting or alteration status after giving a new status label and a tag
 - [ ] Creating a `Return` function in `Catalog` to account for costumes that didn't fit, noting that they cannot be returned if they were altered and not restored to the original yet
