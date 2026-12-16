@@ -131,18 +131,21 @@ class Catalog:
 
             self.actor_codes[costume.actor] = abbr
 
+        actor_code = self.actor_codes[costume.actor]
+
         if costume.tag == "":
-            """ Returns a tag based on rental source and actor"""
-            tag = costume.rental_source[:3] + "-" + self.actor_codes[costume.actor]
+            """ Returns a tag based on rental source an actor
+                Though the indexing is specific to the actor regardless of the rental source(s)"""
+            tag = costume.rental_source[:3] + "-" + actor_code
 
             """System to avoid duplicates
             """
-            if tag not in self.actor_counter.keys():
-                self.actor_counter[tag] = 1
+            if actor_code not in self.actor_counter.keys():
+                self.actor_counter[actor_code] = 1
             else:
-                self.actor_counter[tag] += 1
+                self.actor_counter[actor_code] += 1
 
-            tag = tag + "-" + f"{self.actor_counter[tag]:02d}"
+            tag = tag + "-" + f"{self.actor_counter[actor_code]:02d}"
 
             costume.tag = tag
 
@@ -182,6 +185,14 @@ def main():
     show = Catalog("The Show")
     for name in ["Tom", "Tom", "Tommy", "Thomas"]:
         show.add_costume(Costume("Costume Central", name, ["Ensemble"], "Sample piece"))
+
+    for name in ["Thomas", "Tommy"]:
+        show.add_costume(Costume("Weekly Costumes", name, ["Ensemble"], "Sample piece"))
+
+    for name in ["Tom", "Tommy"]:
+        show.add_costume(Costume("Collective Costumes", name, ["Ensemble"], "Sample piece"))
+
+    show.add_costume(Costume("Weekly Costumes", "Tommy", ["Ensemble"], "Sample piece"))
 
     print(list(show.items.keys()))
 
