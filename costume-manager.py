@@ -3,19 +3,19 @@ from enum import Enum
 # import pandas as pd
 
 class Status(str, Enum):
-    PULLED = "Pulled"
-    TRIED_KEEP = "Tried On - Keep"
-    TRIED_REJECT = "Tried On - Reject"
-    IN_SHOW = "In Show"
-    TO_RETURN = "To Return"
-    RETURNED = "Returned"
+    PULLED = "PULLED"
+    TRIED_KEEP = "TRIED ON - KEEP"
+    TRIED_REJECT = "TRIED ON - REJECT"
+    IN_SHOW = "IN SHOW"
+    TO_RETURN = "TO RETURN"
+    RETURNED = "RETURNED"
 
 class Alteration(str, Enum):
-    NONE = "None"
-    MIN = "Needs Minimum Alteration"
-    MAX = "Needs Heavy Alteration"
-    ALTERED = "Altered - Undo Later"
-    RESTORED = "Restored"
+    NONE = "NONE"
+    MIN = "NEEDS MIN ALTER"
+    MAX = "NEEDS HEAVY ALTER"
+    ALTERED = "ALTERED - UNDO LATER"
+    RESTORED = "RESTORED"
 
 class Costume:
     """
@@ -181,6 +181,42 @@ class Catalog:
         """
         return self.storages[storage.upper()].capacity
 
+    def find_costume(self, tag: str) -> Costume:
+        """ Finds costume based on unique tag """
+        # NOTE: make a generalized tag filter later that if part of the tag is filled out
+            # like only renter and actor name, then a list will still show up
+        if tag.upper() in self.items.keys():
+            return self.items[tag.upper()]
+        else:
+            print(f"This tag {tag.upper()} does not match any Costume in the Catalog.")
+
+    def update_Status(self, tag: str, stat: str) -> None:
+        """ Updates Enum str Status of Costume object given unique tag """
+        costume = self.find_costume(tag)
+        status_strs = [status.value for status in Status]
+
+        if costume is None:
+            return
+        else:
+            if stat.upper() in status_strs:
+                costume.status = Status(stat.upper())
+            else:
+                print(f"This Status {stat.upper()} does not match any Costume Status.")
+
+    def update_Alteration(self, tag: str, alteration: str) -> None:
+        """ Updates Enum str Alteration of Costume object given unique tag """
+        costume = self.find_costume(tag)
+        alteration_strs = [alter.value for alter in Alteration]
+
+        if costume is None:
+            return
+        else:
+            if alteration.upper() in alteration_strs:
+                costume.alteration = Alteration(alteration.upper())
+            else:
+                print(f"This Alteration {alteration.upper()} does not match any Costume Alteration.")
+
+
 def main():
     show = Catalog("The Show")
     for name in ["Tom", "Tom", "Tommy", "Thomas"]:
@@ -195,6 +231,8 @@ def main():
     show.add_costume(Costume("Weekly Costumes", "Tommy", ["Ensemble"], "Sample piece"))
 
     print(list(show.items.keys()))
+    show.update_Status("COS-TOM-01", "TO RETURN")
+    print(show.find_costume("COS-TOM-01").status)
 
 if __name__ == "__main__":
     main()
