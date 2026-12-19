@@ -28,8 +28,8 @@ An object-oriented Python tool meant to help sort csv files tracking costume ren
 ## Future Plans
 ### Short-Term Improvements
 - [x] Update tag system to index items based on actors' clothing in entire catalog, instead of just actors' clothing from a specific rental source (unique tagging based on actor only, regardless of rental source).
-- [ ] Implement `Costume` finder in `Catalog` based on its unique tag
-- [ ] Update `Costume` fitting or alteration status after giving a new status label and a tag
+- [x] Implement `Costume` finder in `Catalog` based on its unique tag
+- [x] Update `Costume` fitting and alteration status after giving a new status label and a tag
 - [ ] Creating a `Return` function in `Catalog` to account for costumes that didn't fit, noting that they cannot be returned if they were altered and not restored to the original yet
 
 ### Future Features
