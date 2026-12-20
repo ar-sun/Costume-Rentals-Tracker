@@ -1,0 +1,6 @@
+Rental Source,Price,Location,Actor,Character,Status,Alteration,Description
+Costumes Weekly,3,Closet,Tom,Ensemble,PULLED,NONE,shirt
+Costumes Weekly,6,Closet,Tom,Ensemble,TO RETURN,NONE,pants
+Costumes Weekly,3,,Tommy,Lead,PULLED,NEEDS MIN ALTER,shirt
+Rental Closet,9,,Tommy,"Ensemble, Lead",PULLED,NONE,shirt
+Rental Closet,10,Closet,Thomas,Ensemble,PULLED,NONE,pants
