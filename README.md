@@ -31,8 +31,10 @@ An object-oriented Python tool meant to help sort csv files tracking costume ren
 - [x] Implement `Costume` finder in `Catalog` based on its unique tag
 - [x] Update `Costume` fitting and alteration status after giving a new status label and a tag
 - [ ] Creating a `Return` function in `Catalog` to account for costumes that didn't fit, noting that they cannot be returned if they were altered and not restored to the original yet
+- [ ] Update `move_costume` method in `Catalog` to take a costume tag and not `Costume` object
 
 ### Future Features
-- [ ] Input CSV files of costumes and generate tags and sort them into the `Catalog`
+- [x] Input CSV files of costumes and generate tags and sort them into the `Catalog`
 - [ ] Output CSV files based on recommendations like future return list, alterations, fittings agenda
-- [ ] Sync (if possible) with rental company to look for discrepancies in objects sourced, returned, and pricing 
+- [ ] Sync (if possible) with rental company to look for discrepancies in objects sourced, returned, and pricing
+- [ ] Replace the CSV module in Python with pandas
