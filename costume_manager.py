@@ -1,6 +1,7 @@
 from __future__ import annotations
 from enum import Enum
 import csv
+from pathlib import Path
 
 class Status(str, Enum):
     PULLED = "PULLED"
@@ -55,8 +56,8 @@ class Costume:
             description: what it looks like
 
         """
-        self.rental_source = rental_source.upper()
         self.tag = ""
+        self.rental_source = rental_source.upper()
         self.price = 0.0
         self.location = "UNASSIGNED"
         self.actor = actor.upper()
@@ -79,6 +80,23 @@ class Costume:
             f"alteration = {self.alteration}\n"
             f"description = {self.description}\n"
         )
+
+    def to_csv_dict(self) -> dict[str, str]:
+        """ Outputs a dictionary in accordance with the CSV headers in Catalog methods
+                load_from_csv and export_to_csv that matches the CSV header with the appropriate
+                attribute value for the Costume object
+        """
+        return {
+            "Tag" : self.tag,
+            "Rental Source": self.rental_source,
+            "Price": self.price,
+            "Location": self.location,
+            "Actor": self.actor,
+            "Character": ", ".join(self.character),
+            "Status": self.status.value,
+            "Alteration": self.alteration.value,
+            "Description": self.description
+        }
 
 class Storage:
     """
@@ -167,10 +185,12 @@ class Catalog:
         self.items[costume.tag] = costume
         self.storages["UNASSIGNED"].capacity -= 1
 
-    def move_costume(self, costume: Costume, location: str):
+    def move_costume(self, tag: str, location: str):
         """Adds capacity back to place costume is moving out of
             Subtracts from capacity of where costume is moving into
             Only works if the storage has capacity for adding in the item"""
+
+        costume = self.find_costume(tag)
 
         if location.upper() in self.storages.keys():
             if self.check_capacity(location.upper()) > 0:
@@ -232,6 +252,8 @@ class Catalog:
                 print(f"This Alteration {alteration.upper()} does not match any Costume Alteration.")
 
     def load_from_csv(self, filepath: str) -> None:
+        """ Reads and imports Costumes into Catalog from CSV file"""
+
         with open(filepath, mode = "r", encoding = "utf-8-sig", newline = "") as file:
             for row in csv.DictReader(file):
                 characters = [char.strip() for char in row["Character"].split(",")]
@@ -245,8 +267,29 @@ class Catalog:
                 self.update_Status(cost.tag, row["Status"])
                 self.update_Alteration(cost.tag, row["Alteration"])
                 if row["Location"].strip() != "":
-                    self.move_costume(cost, row["Location"])
+                    self.move_costume(cost.tag, row["Location"])
 
+    def export_to_csv(self, filepath: str, filtered_list: list[Costume] | None = None) -> None:
+        """ Writes Catalog items into CSV file as an export
+            Arguments:
+                filepath: where to write the resulting CSV file in
+                filtered_list: filtered list of Costumes from Catalog to export out, or if None, the entirety of the Catalog
+        """
+
+        with open(filepath, mode = "w", encoding = "utf-8-sig", newline = "") as file:
+            costume_headers = ["Tag", "Rental Source", "Price", "Location", "Actor", "Character", "Status", "Alteration", "Description"]
+            writer = csv.DictWriter(file, fieldnames = costume_headers)
+            writer.writeheader()
+
+            if filtered_list is None:
+                to_export = list(self.items.values())
+            else:
+                to_export = filtered_list
+
+            for item in to_export:
+                writer.writerow(item.to_csv_dict())
+
+        print(f"Exported catalog to {Path(filepath).name} successfully.")
 
 def main():
     show = Catalog("The Show")
