@@ -49,6 +49,7 @@ See the full generated spreadsheet in [sample_costumes_output.csv](./sample_cost
 ### Short-Term Improvements
 - [ ] Add `return_costume` validation to block returns on items that have been altered and not yet restored
 - [ ] Implement `Catalog` filter methods by `Costume` attributes (actor, character, location, etc.) to generate CSV agendas
+- [ ] Check if tag exists when `Costume` objects in `load_from_csv`
 
 ### Future Features
 - [ ] Compare with rental company Catalog to look for discrepancies in objects sourced, returned, and pricing
