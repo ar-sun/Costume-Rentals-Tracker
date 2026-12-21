@@ -54,3 +54,5 @@ See the full generated spreadsheet in [sample_costumes_output.csv](./sample_cost
 ### Future Features
 - [ ] Compare with rental company Catalog to look for discrepancies in objects sourced, returned, and pricing
 - [ ] Replace the CSV module in Python with pandas
+- [ ] Conduct beta deployment and user testing with live theatrical productions to validate fitting, alteration, and return workflows.
+- [ ] Prototype physical tagging alternatives (CAD/sticky labels) to link physical garments directly to generated catalog codes without hand-sewing labels.
