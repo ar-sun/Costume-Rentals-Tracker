@@ -1,6 +1,11 @@
 # Costume Rentals Tracker
 An object-oriented Python inventory and logistics engine for theatrical productions that ingests costume rental manifests, generates collision-free tags, enforces storage capacity limits, and exports updated fitting, alteration, and return schedules.
 
+## The Problem
+Having worked as a costume lead, coordinator, and shop volunteer across both live productions and rental houses, I’ve seen firsthand that one of the biggest operational bottlenecks is inconsistent item tagging. Because productions handle hundreds of visually similar garments—and every piece moves through a multi-stage lifecycle (pulling, fitting, alterations, show run, and return)—items easily get misplaced or misallocated.
+
+I built **Costume Rentals Tracker** to give productions without dedicated costume archives or permanent storage a lightweight, collision-free system to assign tags, track item states, and enforce rack capacity limits from initial pull through final return.
+
 ## Features
 * **Costume Class and Enum State Machines**: Tracks `Costume` objects based on rental source, price, actor name, character name, location stored, fitting status, alteration status, and brief description of piece. Uses Enum types for `Status` and `Alteration` to note anything that needs to be altered, tried on, returned, etc.
 * **Collision-Free Tag System**: Assigns a unique tag to each `Costume` in Catalog `add_costume` function based on rental source, actor name, and index (what number piece it is for the actor in the catalog). Maintains sequential actor tags to avoid the same abbreviations for different names to create unique keys.
@@ -49,7 +54,7 @@ See the full generated spreadsheet in [sample_costumes_output.csv](./sample_cost
 ### Short-Term Improvements
 - [ ] Add `return_costume` validation to block returns on items that have been altered and not yet restored
 - [ ] Implement `Catalog` filter methods by `Costume` attributes (actor, character, location, etc.) to generate CSV agendas
-- [ ] Check if tag exists when `Costume` objects in `load_from_csv`
+- [ ] Check if tag already exists when `Costume` objects in `load_from_csv`
 
 ### Future Features
 - [ ] Compare with rental company Catalog to look for discrepancies in objects sourced, returned, and pricing
